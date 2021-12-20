@@ -17,12 +17,12 @@ Proton diffusivity in cubic-perovskite-structured BaZrO<sub>3</sub>.
 
 # Documentation
 ## Programming language
-Python 3.x (installed through anaconda)
+Python 3.x (installed through [anaconda](https://www.anaconda.com/products/individual))
 
 Imported modules in this code: numpy, scipy, argparse, copy, datetime, os
 
 ## Installation
-Just download all files in your preferred directory.
+Just download all files in [the MASTEQ repository](https://github.com/KazuakiToyoura/MASTEQ) in your preferred directory.
 
 ## Input file
 Only an input file, <b>jmpdata.csv</b>, is required, which includes initial and final site IDs, jump vectors, and jump frequencies for every atomic jump in unitcell. Note that all atomic jumps with initial sites in the unitcell have to be specified including the atomic jumps across the periodic boundary, and that both jumps in the opposite directions have to be specified separately. New line for different atomic jumps. “#” denotes a comment line. Put the following items for every atomic jump separated by comma. (Site IDs have to be sequential numbers starting from 1.)

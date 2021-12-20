@@ -114,7 +114,7 @@ This master equation is generally solved in Fourier space. With the Fourier tran
 
 ∂<i>P<sub>i</sub></i>(<b>Q</b>,<i>t</i>)/∂<i>t</i> = &Sigma;<sub>(<i>j</i>,&alpha;)∈<i>A<sub>i</sub></i></sub>[&Gamma;<sub>_ji_</sub><sup>&alpha;</sup><i>P<sub>j</sub></i>(<b>Q</b>,<i>t</i>)exp(-i<b>Q</b><b>s</b><sub>_ij_</sub><sup>&alpha;</sup>)-&Gamma;<sub>_ij_</sub><sup>&alpha;</sup><i>P<sub>i</sub></i>(<b>Q</b>,<i>t</i>)].
 
-Defining the jump matrix <b>&Lambda;</b> as the _n_x_n_ matrix with the elements &Lambda;<sub>_ij_</sub>,
+Defining the jump matrix <b>&Lambda;</b> as the <i>n</i>x<i>n</i> matrix with the elements &Lambda;<sub>_ij_</sub>,
 
 &Lambda;<sub>_ij_</sub> = &Sigma;<sub>&alpha;</sub>&Gamma;<sub>_ij_</sub><sup>&alpha;</sup>exp(i<b>Q</b><b>s</b><sub>_ij_</sub><sup>&alpha;</sup>) - &delta;<sub>_ij_</sub>&Sigma;<sub>j'</sub><sup>α</sup>&Gamma;<sub>_ij'_</sub><sup>&alpha;</sup>    (&delta;<sub>_ij_</sub>: Kronecker delta),
 
@@ -122,15 +122,15 @@ the master equation in Fourier space is simply expressed as
 
 ∂<b>P</b>/∂<i>t</i> = <b>&Lambda;</b><sup>T</sup><b>P</b>,
 
-where <b>P</b> is the vector of the existence probabilities of the single particle at all <i>n</i> sites in Fourier space. The solution of the master equation is also expressed as exp(<b>&Lambda;</b><sup>T</sup><sub>t</sub>)<b>P</b><sub>0</sub> (<b>P</b><sub>0</sub>: existence probability vector in Fourier space at <i>t</i> = 0). When <b>&Lambda;</b><sup>T</sup> is eigendecomposed into <b>XYX</b><sup>-1</sup> (<b>Y</b>: diagonal matrix with eigenvalues &lambda;<sub><i>i</i></sub>, <b>X</b>: transformation matrix), the solution can finally be transformed as follows:
+where <b>P</b> is the vector of the existence probabilities of the single particle at all <i>n</i> sites in Fourier space. The solution of the master equation is also expressed as exp(<b>&Lambda;</b><sup>T</sup><i>t</i>)<b>P</b><sub>0</sub> (<b>P</b><sub>0</sub>: existence probability vector in Fourier space at <i>t</i> = 0). When <b>&Lambda;</b><sup>T</sup> is eigendecomposed into <b>XYX</b><sup>-1</sup> (<b>Y</b>: diagonal matrix with eigenvalues &lambda;<sub><i>i</i></sub>, <b>X</b>: transformation matrix), the solution can finally be transformed as follows:
 
-<b>P</b> = exp(<b>XYX</b><sup>-1</sup><i>t</i>)<b>P</b><sub>0</sub> = <b>X</b>exp(<b>Y</b><i>t</i>)<b>X</b><sup>-1</sup><b>P</b><sub>0</sub>
+<b>P</b> = exp(<b>XYX</b><sup>-1</sup><i>t</i>)<b>P</b><sub>0</sub> = <b>X</b>exp(<b>Y</b><i>t</i>)<b>X</b><sup>-1</sup><b>P</b><sub>0</sub>.
 
-To connect the above solution with the diffusion coefficient tensor D, the Fick’s second law, (∂p(r,t))/∂t=∇[D∇p(r,t)], is solved also in Fourier space, where p(r,t) is the existence probability distribution of a particle at position r and time t. Under the initial condition, p(r,0) = (r), the solution is given by
-P(Q,t)=exp[(-∑_(m,n=x,y,z)▒D_mn  Q_m Q_n )t],
-where Dmn and Qm are the elements of the D tensor and the Q vector, respectively. Considering the time and spatial scales of atomic diffusion (t→∞, |Q|→0), -∑_(m,n=x,y,z)▒D_mn  Q_m Q_n coincides with the minimum-magnitude eigenvalue of matrix T. Note that all eigenvalues are negative real numbers due to the mathematical property of matrix T relevant to the Laplacian matrix in graph theory.
+To connect the above solution with the diffusion coefficient tensor <b>D</b>, the Fick’s second law, ∂<i>p</i>(<b>r</b>,<i>t</i>)/∂<i>t</i>  =∇[<b>D</b>∇<i>p</i>(<b>r</b>,<i>t</i>)], is solved also in Fourier space, where <i>p</i>(<b>r</b>,<i>t</i>) is the existence probability distribution of a particle at position <b>r</b> and time <i>t</i>. Under the initial condition, <i>p</i>(<b>r</b>,0) = &delta;(<b>r</b>), the solution is given by
 
+P(<b>Q</b>,<i>t</i>) = exp[(-∑<sub><i>m</i>,<i>n</i>=<i>x</i>,<i>y</i>,<i>z</i></sub><i>D<sub>mn</sub>Q<sub>m</sub>Q<sub>n</sub><i>)t],
 
+where <i>D<sub>mn</sub></i> and <i>Q<sub>m</sub></i> are the elements of the <b>D</b> tensor and the <b>Q</b> vector, respectively. Considering the time and spatial scales of atomic diffusion (<i>t</i> → ∞, |<b>Q</b>| → 0), -∑<sub><i>m</i>,<i>n</i>=<i>x</i>,<i>y</i>,<i>z</i></sub><i>D<sub>mn</sub>Q<sub>m</sub>Q<sub>n</sub><i> coincides with the minimum-magnitude eigenvalue of matrix <b>&Lambda;</b><sup>T</sup>. Note that all eigenvalues are negative real numbers due to the mathematical property of matrix <b>&Lambda;</b><sup>T</sup> relevant to the Laplacian matrix in graph theory.
 
 ## Author
 

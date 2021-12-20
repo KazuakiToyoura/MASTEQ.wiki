@@ -96,7 +96,7 @@ Under the independent-particle approximation, the master equation corresponding 
 
 ∂<i>p</i><sub>_i_</sub>(<i>t</i>))/∂<i>t</i> = &Sigma;<sub>_j_</sub>[ &Gamma;<sub>_ji_</sub>_p_<sub>_j_</sub>(_t_) - &Gamma;<sub>_ij_</sub>_p_<sub>_i_</sub>(_t_) ],
 
-where _t_ is the time, and &Gamma;<sub>_ij_</sub> is the jump frequency from site _i_ to site _j_. In the case of no path for atomic jump between sites i and j, &Gamma;<sub>_ij_</sub> is zero. The first and second terms on the right side correspond to the inflow and outflow of the existence probability, respectively. The jump frequency matrix <b>&Gamma;</b> is defined as the negative of the Laplacian matrix for a weighted directed graph, in which the off-diagonal elements are &Gamma;<sub>_ij_</sub> and the diagonal elements are -&Sigma;<sub>(_j≠i_)</sub>&Gamma;<sub>_ij_</sub>. Using the matrix <b>&Gamma;</b>, the above master equation can be expressed as
+where _t_ is the time, and &Gamma;<sub>_ij_</sub> is the jump frequency from site _i_ to site _j_. In the case of no path for atomic jump between sites _i_ and _j_, &Gamma;<sub>_ij_</sub> is zero. The first and second terms on the right side correspond to the inflow and outflow of the existence probability, respectively. The jump frequency matrix <b>&Gamma;</b> is defined as the negative of the Laplacian matrix for a weighted directed graph, in which the off-diagonal elements are &Gamma;<sub>_ij_</sub> and the diagonal elements are -&Sigma;<sub>_j≠i_</sub>&Gamma;<sub>_ij_</sub>. Using the matrix <b>&Gamma;</b>, the above master equation can be expressed as
 
 ∂<b>p</b>/∂<i>t</i> = <b>&Gamma;</b><sup>T</sup><b>p</b>,
 
@@ -108,15 +108,15 @@ In a crystal, the dimensions of the matrix <b>&Gamma;</b> and the vector <b>p</b
 
 ∂<i>p<sub>i</sub></i>(<b>r</b>,<i>t</i>)/∂<i>t</i> = &Sigma;<sub>(<i>j</i>,&alpha;)∈<i>A<sub>i</sub></i></sub>[ &Gamma;<sub>_ji_</sub><sup>&alpha;</sup><i>p<sub>j</sub></i>(<b>r</b>+<b>s</b><sub>_ij_</sub><sup>&alpha;</sup>,<i>t</i>) - &Gamma;<sub>_ij_</sub><sup>&alpha;</sup><i>p<sub>i</sub></i>(<b>r</b>,<i>t</i>) ].
 
-where _i_ is the site index in the unitcell (_i_ = 1, …, _n_), <i>p<sub>i</sub></i>(<b>r</b>,<i>t</i>)) is the existence probability of the single particle at site _i_ as a function of position <b>r</b> and time <i>t</i>, and _A<sub>i</sub>_ is the set of all adjacent sites to site _i_. The set _A<sub>i</sub>_ includes adjacent sites in different unitcells from the focused unitcell beyond the periodic boundaries, if any. Therefore, when site _i_ has several adjacent sites _j_ in different unitcells, they are distinguished by the unitcell index &alpha;. &Gamma;<sub>_ij_</sub><sup>&alpha;</sup> and <b>s</b><sub>_ij_</sub><sup>&alpha;</sup> are the jump frequency and jump vector from site _i_ in the focused unitcell to site _j_ in unitcell &alpha;, respectively.
+where _i_ is the site index in the unitcell (_i_ = 1, …, _n_), <i>p<sub>i</sub></i>(<b>r</b>,<i>t</i>) is the existence probability of the single particle at site _i_ as a function of position <b>r</b> and time <i>t</i>, and _A<sub>i</sub>_ is the set of all adjacent sites to site _i_. The set _A<sub>i</sub>_ includes adjacent sites in different unitcells from the focused unitcell beyond the periodic boundaries, if any. Therefore, when site _i_ has several adjacent sites _j_ in different unitcells, they are distinguished by the unitcell index &alpha;. &Gamma;<sub>_ij_</sub><sup>&alpha;</sup> and <b>s</b><sub>_ij_</sub><sup>&alpha;</sup> are the jump frequency and jump vector from site _i_ in the focused unitcell to site _j_ in unitcell &alpha;, respectively.
 
-This master equation is generally solved in Fourier space. With the Fourier transform, <i>p<sub>i</sub></i>(<b>r</b>,<i>t</i>) is transformed into <i>P<sub>i</sub></i>(<b>Q</b>,<i>t</i>) ( =∫exp(<i>i</i><b>Qr</b>)<i>p<sub>i</sub></i>(<b>r</b>,<i>t</i>)d<b>r</b> ), where <b>Q</b> is the Fourier variable for position <b>r</b>, resulting in the following master equation in Fourier space,
+This master equation is solved in Fourier space. With the Fourier transform, <i>p<sub>i</sub></i>(<b>r</b>,<i>t</i>) is transformed into <i>P<sub>i</sub></i>(<b>Q</b>,<i>t</i>) ( =∫exp(<i>i</i><b>Qr</b>)<i>p<sub>i</sub></i>(<b>r</b>,<i>t</i>)d<b>r</b> ), where <b>Q</b> is the Fourier variable for position <b>r</b>, resulting in the following master equation in Fourier space,
 
 ∂<i>P<sub>i</sub></i>(<b>Q</b>,<i>t</i>)/∂<i>t</i> = &Sigma;<sub>(<i>j</i>,&alpha;)∈<i>A<sub>i</sub></i></sub>[ &Gamma;<sub>_ji_</sub><sup>&alpha;</sup><i>P<sub>j</sub></i>(<b>Q</b>,<i>t</i>)exp(-_i_<b>Q</b><b>s</b><sub>_ij_</sub><sup>&alpha;</sup>) - &Gamma;<sub>_ij_</sub><sup>&alpha;</sup><i>P<sub>i</sub></i>(<b>Q</b>,<i>t</i>) ].
 
-Defining the jump matrix <b>&Lambda;</b> as the <i>n</i>x<i>n</i> matrix with the elements &Lambda;<sub>_ij_</sub>,
+Defining the jump matrix <b>&Lambda;</b> as the matrix with the elements &Lambda;<sub>_ij_</sub>,
 
-&Lambda;<sub>_ij_</sub> = &Sigma;<sub>&alpha;</sub>&Gamma;<sub>_ij_</sub><sup>&alpha;</sup>exp(_i_<b>Q</b><b>s</b><sub>_ij_</sub><sup>&alpha;</sup>) - &delta;<sub>_ij_</sub>&Sigma;<sub>j',α</sub>&Gamma;<sub>_ij'_</sub><sup>&alpha;</sup>    (&delta;<sub>_ij_</sub>: Kronecker delta),
+&Lambda;<sub>_ij_</sub> = &Sigma;<sub>&alpha;</sub>&Gamma;<sub>_ij_</sub><sup>&alpha;</sup>exp(_i_<b>Q</b><b>s</b><sub>_ij_</sub><sup>&alpha;</sup>) - &delta;<sub>_ij_</sub>&Sigma;<sub><i>j</i>',α</sub>&Gamma;<sub>_ij'_</sub><sup>&alpha;</sup>    (&delta;<sub>_ij_</sub>: Kronecker delta),
 
 the master equation in Fourier space is simply expressed as
 

@@ -106,12 +106,14 @@ where <b>p</b> is the vector of the existence probabilities of the single partic
 
 In a crystal, the dimensions of the matrix <b>&Gamma;</b> and the vector <b>p</b> can be reduced by the translational symmetry. The master equation is rewritten as
 
-(∂<i>p<sub>i</sub></i>(<b>r</b>,<i>t</i>))/∂<i>t</i> = &Sigma;<sub>(_j_,&alpha;)∈_A<sub>i</sub>_[&Gamma;<sub>_ji_</sub><sup>α</sup><i>p<sub>j</sub></i>(<b>r</b>+<b>s</b><sub>_ij_</sub><sup>&alpha;</sup>,<i>t</i>)-&Gamma;<sub>_ij_</sub><sup>&alpha;</sup><i>p<sub>i</sub></i>(<b>r</b>,<i>t</i>))].
+∂<i>p<sub>i</sub></i>(<b>r</b>,<i>t</i>)/∂<i>t</i> = &Sigma;<sub>(<i>j</i>,&alpha;)∈<i>A<sub>i</sub></i></sub>[&Gamma;<sub>_ji_</sub><sup>&alpha;</sup><i>p<sub>j</sub></i>(<b>r</b>+<b>s</b><sub>_ij_</sub><sup>&alpha;</sup>,<i>t</i>)-&Gamma;<sub>_ij_</sub><sup>&alpha;</sup><i>p<sub>i</sub></i>(<b>r</b>,<i>t</i>)].
 
 where _i_ is the site index in the unitcell (_i_ = 1, …, _n_), <i>p<sub>i</sub></i>(<b>r</b>,<i>t</i>)) is the existence probability of the single particle at site _i_ as a function of position <b>r</b> and time <i>t</i>, and _A<sub>i</sub>_ is the set of all adjacent sites to site _i_. The set _A<sub>i</sub>_ includes adjacent sites in different unitcells from the focused unitcell beyond the periodic boundaries, if any. Therefore, when site _i_ has several adjacent sites _j_ in different unitcells, they are distinguished by the unitcell index &alpha;. &Gamma;<sub>_ij_</sub><sup>&alpha;</sup> and <b>s</b><sub>_ij_</sub><sup>&alpha;</sup> are the jump frequency and jump vector from site _i_ in the focused unitcell to site _j_ in unitcell &alpha;, respectively.
 
-This master equation is generally solved in Fourier space. With the Fourier transform, pi(r,t) is transformed into P_i (Q,t)  (=∫exp(iQr)p_i (r,t)dr), where Q is the Fourier variable for position r, resulting in the following master equation in Fourier space,
-	(∂P_i (Q,t))/∂t=∑_((j,α)∈A_i)▒[Γ_ji^α P_j (Q,t)exp(-iQs_ij^α)-Γ_ij^α P_i (Q,t)] .
+This master equation is generally solved in Fourier space. With the Fourier transform, <i>p<sub>i</sub></i>(<b>r</b>,<i>t</i>) is transformed into <i>P<sub>i</sub></i>(<b>Q</b>,<i>t</i>) ( =∫exp(<i>i</i><b>Qr</b>)<i>p<sub>i</sub></i>(<b>r</b>,<i>t</i>)d<b>r</b> ), where <b>Q</b> is the Fourier variable for position <b>r</b>, resulting in the following master equation in Fourier space,
+
+∂<i>P<sub>i</sub></i>(<b>Q</b>,<i>t</i>)/∂<i>t</i> = ∑_((j,α)∈A_i)▒[Γ_ji^α P_j (Q,t)exp(-iQs_ij^α)-Γ_ij^α P_i (Q,t)] .
+
 Defining the jump matrix  as the n×n matrix with the elements ij,
 	Λ_ij=∑_α▒〖Γ_ij^α exp(iQs_ij^α)〗-δ_ij ∑_(j^',α)▒Γ_(ij^')^α   (ij: Kronecker delta),
 the master equation in Fourier space is simply expressed as

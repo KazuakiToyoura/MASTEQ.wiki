@@ -94,17 +94,22 @@ python [MASTEQ_DIR]/mkjmpdata.py --emig emig.csv --lb_T 300 --ub_T 500 --int_T 1
 ### Master equation
 Under the independent-particle approximation, the master equation corresponding to the balance of the existence probability pi of a single particle at site i is given by
 
-∂_p_<sub>_i_</sub>(_t_))/∂_t_ = &Sigma;<sub>_j_</sub>[&Gamma;<sub>_ji_</sub>_p_<sub>_j_</sub>(_t_) - &Gamma;<sub>_ij_</sub>_p_<sub>_i_</sub>(_t_)],
+∂<i>p</i><sub>_i_</sub>(<i>t</i>))/∂<i>t</i> = &Sigma;<sub>_j_</sub>[&Gamma;<sub>_ji_</sub>_p_<sub>_j_</sub>(_t_) - &Gamma;<sub>_ij_</sub>_p_<sub>_i_</sub>(_t_)],
 
 where _t_ is the time, and &Gamma;<sub>_ij_</sub> is the jump frequency from site _i_ to site _j_. In the case of no path for atomic jump between sites i and j, &Gamma;<sub>_ij_</sub> is zero. The first and second terms on the right side correspond to the inflow and outflow of the existence probability, respectively. The jump frequency matrix <b>&Gamma;</b> is defined as the negative of the Laplacian matrix for a weighted directed graph, in which the off-diagonal elements are &Gamma;<sub>_ij_</sub> and the diagonal elements are -&Sigma;<sub>(_j≠i_)</sub>&Gamma;<sub>_ij_</sub>. Using the matrix <b>&Gamma;</b>, the above master equation can be expressed as
 
 ∂<b>p</b>/∂<i>t</i>=<b>&Gamma;</b><sup>T</sup><b>p</b>,
 
-where <b>p</b> is the vector of the existence probabilities of the single particle at all sites, <b>p</b> = [p1(t), ... , pN(t)]T (N: number of sites in the system). The solution of the master equation is expressed using a given initial condition p0 at t = 0,
-p=exp⁡(Γ^T t)p_0.
-In a crystal, the dimensions of the matrix  and the vector p can be reduced by the translational symmetry. The master equation is rewritten as
-(∂p_i (r,t))/∂t=∑_((j,α)∈A_i)▒[Γ_ji^α p_j (r+s_ij^α,t)-Γ_ij^α p_i (r,t)] 
-where i is the site index in the unitcell (i = 1, …, n), pi(r,t) is the existence probability of the single particle at site i as a function of position r and time t, and Ai is the set of all adjacent sites to site i. The set Ai includes adjacent sites in different unitcells from the focused unitcell beyond the periodic boundaries, if any. Therefore, when site i has several adjacent sites j in different unitcells, they are distinguished by the unitcell index . Γ_ij^α and s_ij^α are the jump frequency and jump vector from site i in the focused unitcell to site j in unitcell , respectively.
+where <b>p</b> is the vector of the existence probabilities of the single particle at all sites, <b>p</b> = [_p_<sub>1</sub>(_t_), ... , _p_<sub>_N_</sub>(_t_)]<sup>T</sup> (_N_: number of sites in the system). The solution of the master equation is expressed using a given initial condition <b>p</b><sub>0</sub> at _t_ = 0,
+
+<b>p</b>=exp⁡(<b>&Gamma;</b><sup>T</sup>_t_)<b>p</b><sub>0</sub>.
+
+In a crystal, the dimensions of the matrix <b>&Gamma;</b> and the vector <b>p</b> can be reduced by the translational symmetry. The master equation is rewritten as
+
+(∂<i>p<sub>i</sub></i>(<b>r</b>,<i>t</i>))/∂<i>t</i> = &Sigma;<sub>(_j_,&alpha;)∈_A<sub>i</sub>_[&Gamma;<sub>_ji_</sub><sup>α</sup><i>p<sub>j</sub></i>(<b>r</b>+<b>s</b><sub>_ij_</sub><sup>&alpha;</sup>,<i>t</i>)-&Gamma;<sub>_ij_</sub><sup>&alpha;</sup><i>p<sub>i</sub></i>(<b>r</b>,<i>t</i>))].
+
+where _i_ is the site index in the unitcell (_i_ = 1, …, _n_), <i>p<sub>i</sub></i>(<b>r</b>,<i>t</i>)) is the existence probability of the single particle at site _i_ as a function of position <b>r</b> and time <i>t</i>, and _A<sub>i</sub>_ is the set of all adjacent sites to site _i_. The set _A<sub>i</sub>_ includes adjacent sites in different unitcells from the focused unitcell beyond the periodic boundaries, if any. Therefore, when site _i_ has several adjacent sites _j_ in different unitcells, they are distinguished by the unitcell index &alpha;. &Gamma;<sub>_ij_</sub><sup>&alpha;</sup> and <b>s</b><sub>_ij_</sub><sup>&alpha;</sup> are the jump frequency and jump vector from site _i_ in the focused unitcell to site _j_ in unitcell &alpha;, respectively.
+
 This master equation is generally solved in Fourier space. With the Fourier transform, pi(r,t) is transformed into P_i (Q,t)  (=∫exp(iQr)p_i (r,t)dr), where Q is the Fourier variable for position r, resulting in the following master equation in Fourier space,
 	(∂P_i (Q,t))/∂t=∑_((j,α)∈A_i)▒[Γ_ji^α P_j (Q,t)exp(-iQs_ij^α)-Γ_ij^α P_i (Q,t)] .
 Defining the jump matrix  as the n×n matrix with the elements ij,

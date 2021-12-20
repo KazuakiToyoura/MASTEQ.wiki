@@ -8,7 +8,7 @@ This code was written by Kazuaki Toyoura. Mr. Takeo Fujii has great contribution
 
 [2] K. Toyoura, T. Fujii, K. Kanamori, I. Takeuchi, Sampling strategy in efficient potential energy surface mapping for predicting atomic diffusivity in crystals by machine learning, Phys. Rev. B 101, 184117/1-11 (2020).
 
-[3] T. Fujii, K. Toyoura, T. Uda, S. Kasamatsu, Theoretical study on proton diffusivity in Y-doped BaZrO3 with realistic dopant configurations, Phys. Chem. Chem. Phys. 23, 5908-5918 (2021).
+[3] T. Fujii, K. Toyoura, T. Uda, S. Kasamatsu, Theoretical study on proton diffusivity in Y-doped BaZrO<sub>3</sub> with realistic dopant configurations, Phys. Chem. Chem. Phys. 23, 5908-5918 (2021).
 
 # Demo
 Proton diffusivity in cubic-perovskite-structured BaZrO<sub>3</sub>.
